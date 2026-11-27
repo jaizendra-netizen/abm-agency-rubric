@@ -1,0 +1,38 @@
+#!/usr/bin/env perl
+use strict;
+use warnings;
+use FindBin qw($Bin);
+use lib "$Bin/../lib";
+use AbmRubric qw(CRITERIA parse_candidates score_all low_lines layers parse_layers);
+
+sub usage {
+    print STDERR "usage:\n  abm-rubric criteria\n  abm-rubric score candidates.csv\n  abm-rubric layers --targets N --reached N --rising N --meetings N --pipeline N\n";
+    exit 2;
+}
+
+my $cmd = shift @ARGV // usage();
+if ($cmd eq 'criteria') {
+    for my $c (CRITERIA()) {
+        my $lv = join ', ', map { "$_=$c->{levels}{$_}" } sort { $c->{levels}{$b} <=> $c->{levels}{$a} } keys %{ $c->{levels} };
+        printf "%-22s %3d%%  %s\n", $c->{label}, $c->{weight}, $lv || '(score 0-10)';
+    }
+}
+elsif ($cmd eq 'score') {
+    my $file = shift @ARGV // usage();
+    open my $fh, '<', $file or do { print STDERR "cannot open $file\n"; exit 2 };
+    my $text = do { local $/; <$fh> };
+    my @ranked = eval { score_all(parse_candidates($text)) };
+    if ($@) { print STDERR "error: $@"; exit 2 }
+    printf "%-26s %s\n", 'candidate', 'score /10';
+    for my $r (@ranked) {
+        printf "%-26s %s\n", $r->{name}, $r->{score};
+        print "    ask: $_\n" for low_lines($r);
+    }
+}
+elsif ($cmd eq 'layers') {
+    my @rows = eval { layers(parse_layers(@ARGV)) };
+    if ($@) { print STDERR "error: $@"; exit 2 }
+    printf "%-14s %6s %7s  %s\n", 'layer', 'count', 'share', 'what';
+    printf "%-14s %6d %6s%%  %s\n", $_->{layer}, $_->{count}, $_->{pct}, $_->{what} for @rows;
+}
+else { usage() }

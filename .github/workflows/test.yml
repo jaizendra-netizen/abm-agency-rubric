@@ -1,0 +1,10 @@
+name: test
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: prove -l t
+      - run: perl bin/abm-rubric criteria
+      - run: perl bin/abm-rubric score examples/candidates.csv
