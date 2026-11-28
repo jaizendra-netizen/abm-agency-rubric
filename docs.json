@@ -1,0 +1,10 @@
+{
+  "name": "abm-agency-rubric",
+  "description": "Perl CLI that scores a shortlist of ABM agencies on a six-criterion weighted rubric (named proof, breadth, who does the work, build capability, speed, terms) and reads ABM results account by account i",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

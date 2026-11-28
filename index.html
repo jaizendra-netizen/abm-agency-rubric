@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>abm-agency-rubric | OneGTMLab</title>
+<meta name="description" content="Perl CLI that scores a shortlist of ABM agencies on a six-criterion weighted rubric (named proof, breadth, who does the work, build capability, speed, terms) and reads ABM results account by account i">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">abm-agency-rubric</h1>
+<p dir="auto">A small Perl command-line tool for scoring a shortlist of ABM agencies the way the buyer-side method in<br>
+<a href="https://www.onegtmlab.dev/blog/best-abm-agency">Best ABM Agency in 2026</a> describes it, and for reading ABM results account by<br>
+account. It names no agency: you supply the shortlist and the scores. Perl 5.20 or later, core modules only.</p>
+<h2 dir="auto">1. The weighted rubric</h2>
+<p dir="auto">The guide scores each agency out of 10 on six weighted criteria, using only what the agency publishes about itself:</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+<th>Named levels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Named proof</td>
+<td>25%</td>
+<td><code class="notranslate">revenue</code> 10 (result tied to a named client with revenue or pipeline), <code class="notranslate">outcome</code> 8, <code class="notranslate">names</code> 6</td>
+</tr>
+<tr>
+<td>Breadth of the system</td>
+<td>20%</td>
+<td>a score from 0 to 10 (account selection, contact data, paid reach, direct outreach and account-level reporting all working from the same target list)</td>
+</tr>
+<tr>
+<td>Who does the work</td>
+<td>15%</td>
+<td><code class="notranslate">named</code> 10, <code class="notranslate">structure</code> 8 (a team structure without names), <code class="notranslate">none</code> 4</td>
+</tr>
+<tr>
+<td>Build capability</td>
+<td>15%</td>
+<td><code class="notranslate">own</code> 10, <code class="notranslate">platform</code> 6 (platform setup only), <code class="notranslate">none</code> 4</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>15%</td>
+<td><code class="notranslate">week</code> 10, <code class="notranslate">weeks</code> 7 (two to four weeks), <code class="notranslate">none</code> 4 (no timeline published)</td>
+</tr>
+<tr>
+<td>Terms clarity</td>
+<td>10%</td>
+<td><code class="notranslate">nomin</code> 10 (no minimum term), <code class="notranslate">stated</code> 7, <code class="notranslate">none</code> 4</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">perl bin/abm-rubric criteria
+perl bin/abm-rubric score examples/candidates.csv</pre></div>
+<p dir="auto">The CSV is <code class="notranslate">name,proof,breadth,who,build,speed,terms</code>. Each cell is a named level or a number from 0 to 10. Candidates are<br>
+ranked best first. As the guide puts it, an unpublished answer scores lower and says only that the agency has not put it on its<br>
+site, so every criterion scored 4 or less is printed as a question for the first call.</p>
+<h2 dir="auto">2. Read results account by account</h2>
+<p dir="auto">Lead counts make ABM look worse than it is, because most target accounts never fill in a form. The guide reads a report in<br>
+four layers: reach, engagement, conversations and pipeline.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">perl bin/abm-rubric layers --targets 200 --reached 150 --rising 40 --meetings 10 --pipeline 4</pre></div>
+<p dir="auto">It prints each layer as a count and a share of the target list. If an agency's monthly report starts with impressions and<br>
+click-through rate, ask for these four layers instead.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">prove -l t</pre></div>
+<p dir="auto">Every name and figure in <code class="notranslate">examples/</code> and in this README is made up. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/abm-agency-rubric">github.com/jaizendra-netizen/abm-agency-rubric</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
